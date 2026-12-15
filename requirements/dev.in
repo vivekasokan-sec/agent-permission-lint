@@ -1,4 +1,5 @@
 # Locked by requirements/dev.lock. pytest is 9.2.0, which is >= 9.0.3 (PYSEC-2026-1845).
+editables==0.6
 hatchling==1.33.0
 setuptools==84.2.1
 PyYAML==6.0.4
