@@ -1,6 +1,6 @@
 # Rebuild the lab
 
-Vivek A built three machines. DNS is `viveka.lab`. Container names are the same words in lowercase. Each name is the job that machine actually does.
+I built three machines. DNS is `viveka.lab`. Container names are the same words in lowercase. Each name is the job that machine actually does.
 
 | Name | Container | Address | What it runs |
 | --- | --- | --- | --- |

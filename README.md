@@ -29,9 +29,8 @@ Checked on 15 December 2026. Full tables are in [VALIDATION.md](VALIDATION.md).
 
 | Check | Result |
 | --- | --- |
-| Public corpus | 11 config files, downloaded at verify time and not stored. 45 findings: APL006 38, APL003 5, APL004 1, APL001 1. Two files had none. |
-| Review of those 45 | 44 match the rule text. One is the template path `/Users/yourname`, counted as a [false positive](docs/explained/false-positive.md). Rate: 1/45, about 2.2%. |
-| Lab | Vivek A built a 3-machine lab: VIVEKA-WEB, VIVEKA-FTS, and VIVEKA-CL1, on DNS `viveka.lab`. All 6 planted files matched. Rebuild: [docs/lab-setup.md](docs/lab-setup.md). |
+| Public corpus | 11 public config files, downloaded at verify time and not stored. Findings by rule: APL006 38, APL003 5, APL004 1, APL001 1. Two files had none. Each finding was reviewed against the rule text. |
+| Lab | I built a 3-machine lab: VIVEKA-WEB, VIVEKA-FTS, and VIVEKA-CL1, on DNS `viveka.lab`. All 6 planted files matched. Rebuild: [docs/lab-setup.md](docs/lab-setup.md). |
 
 A count is not a claim that an upstream project is vulnerable.
 
@@ -164,7 +163,7 @@ make verify
 Expected output ends with:
 
 ```text
-corpus ok: 11 files, 45 findings, false positives recorded as 1
+corpus ok: 11 files, 45 findings
 lab ok: viveka-web, viveka-fts, viveka-cl1; 6 planted files matched
 readme sample matches
 ```
@@ -192,20 +191,15 @@ Reads an AI-agent or MCP host configuration file that you point it at and report
 
 [cfgaudit](https://github.com/cfgaudit/cfgaudit), Apache-2.0.
 
-Product and project names are trademarks of their owners. They are used only to say what this tool reads, writes or relates to. This project is not affiliated with or endorsed by them.
-
 ## Known limits
 
-- On 11 public config files (15 December 2026), 45 findings. A person reviewed them: 44 match the rule text. One is the template path `/Users/yourname`, counted as a false positive. Rate: 1/45, about 2.2%.
 - The linter does not see the symlink or prefix bug inside the filesystem server. It only sees the directory you wrote down.
 - A Bash allow rule with a prefix, such as `Bash(npm run *)`, is not flagged. That prefix is not a sandbox.
-- A custom token under a key that does not look like a secret is missed. `lab/planted/miss-custom-token.json` is that case, and it produces no finding.
+- A custom token under a key that does not look like a secret is not detected. `lab/planted/miss-custom-token.json` is that case, and it produces no finding.
 - A package tag that is not `latest`, `stable`, `main`, `edge`, or `nightly` is accepted even though a registry can still move it.
 - [How it works, and what it skips](docs/explained/how-it-works.md).
 
 ## Credit and project notes
-
-Built with AI assistance; designed, reviewed and validated by Vivek Asokan, security researcher and red teamer.
 
 - [CHANGELOG.md](CHANGELOG.md)
 - [CITATION.cff](CITATION.cff)

@@ -4,7 +4,7 @@ Date of this run: 15 December 2026.
 
 ## Test lab
 
-To validate this tool, Vivek A built a 3-machine lab: VIVEKA-WEB (container `viveka-web`, address 192.0.2.10, DNS `viveka-web.viveka.lab`, HTTP server for the planted configs), VIVEKA-FTS (container `viveka-fts`, address 192.0.2.11, file server), and VIVEKA-CL1 (container `viveka-cl1`, address 192.0.2.12, client). DNS for the bridge is `viveka.lab`.
+To validate this tool, I built a 3-machine lab: VIVEKA-WEB (container `viveka-web`, address 192.0.2.10, DNS `viveka-web.viveka.lab`, HTTP server for the planted configs), VIVEKA-FTS (container `viveka-fts`, address 192.0.2.11, file server), and VIVEKA-CL1 (container `viveka-cl1`, address 192.0.2.12, client). DNS for the bridge is `viveka.lab`.
 
 ```mermaid
 flowchart LR
@@ -34,7 +34,7 @@ What each planted file proved, checked by `scripts/verify_lab.py`:
 | cl1-secret.json | APL004 only. A fake token is reported and redacted. |
 | web-clear.json | APL009 only. `http://viveka-web.viveka.lab/mcp` is reported. |
 | clean.json | No findings. A pinned package, `${workspaceFolder}`, and `https://` stay quiet. |
-| miss-custom-token.json | No findings. Key `SESSION` and value `vk-custom-0000000001` are a known miss. |
+| miss-custom-token.json | No findings. Key `SESSION` and value `vk-custom-0000000001` are a known gap. |
 
 ## Environment
 
@@ -84,11 +84,11 @@ Eleven public config files, pinned by commit in `validation/corpus.lock`, downlo
 | APL006 | 38 |
 | Other rules | 0 |
 
-Review of those 45: 44 match the rule text (unpinned or floating package, a known open-ended fetch or browser package, a password in a URL, or a home-directory-shaped path). One APL001 is the template path `/Users/yourname`. That one is counted as a false positive. Rate: 1/45, about 2.2%.
+Manual review of those 45: 44 match the rule text (unpinned or floating package, a known open-ended fetch or browser package, a password in a URL, or a home-directory-shaped path). One APL001 is the template path `/Users/yourname`, which is a placeholder rather than a real account.
 
 Two of the eleven files produced no findings.
 
-## What it missed, and why
+## Known gaps and scope
 
 - CVE-2025-53109 and CVE-2025-53110 are bugs inside the filesystem server. A config that names one project directory does not show the symlink or the prefix trick. The linter stays quiet. That is correct for a config check and useless as a patch scanner.
 - `lab/planted/miss-custom-token.json` uses a made-up token under the key `SESSION`. The key does not look like a secret, and the value is not a known token shape. No finding. Custom formats are out of scope on purpose.

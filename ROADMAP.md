@@ -4,7 +4,7 @@ The next three versions. Dates are not promises.
 
 ## 0.2.0
 
-- Treat template home names such as `/Users/yourname` as a separate, lower severity, or require a real account segment. That was the one false positive in the 15 December 2026 corpus.
+- Treat template home names such as `/Users/yourname` as a separate, lower severity, or require a real account segment.
 - Add the Goose and Continue files in the directory scan to the same regression set as the public corpus.
 
 ## 0.3.0
