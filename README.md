@@ -1,6 +1,6 @@
 # agent-permission-lint
 
-[![CI](https://img.shields.io/badge/CI-lint%20%7C%20types%20%7C%20tests-2088FF)](.github/workflows/ci.yml)
+[![CI](https://github.com/vivekasokan-sec/agent-permission-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/vivekasokan-sec/agent-permission-lint/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A static linter for risky grants in an [MCP](docs/explained/mcp.md) or other AI-agent config file.
