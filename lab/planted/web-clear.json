@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "remote": {
+      "url": "http://viveka-web.viveka.lab/mcp"
+    }
+  }
+}

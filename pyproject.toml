@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling==1.33.0", "setuptools==84.2.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-permission-lint"
+version = "0.1.1"
+description = "Static linter for risky permissions in AI agent and MCP configuration files."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
+authors = [{ name = "Vivek Asokan" }]
+keywords = ["mcp", "agents", "linter", "security", "sarif"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = ["PyYAML==6.0.4"]
+
+[project.optional-dependencies]
+# pytest 9.2.0 is >= 9.0.3 (PYSEC-2026-1845). The Docker lock pins the same versions with hashes.
+dev = ["mypy==2.4.1", "pytest>=9.0.3", "ruff==0.17.7"]
+
+[project.scripts]
+agent-permission-lint = "agent_permission_lint.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# The formatter owns wrapping. Tuple concatenation is clearer than a splat here.
+ignore = ["E501", "RUF005"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["agent_permission_lint"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = "yaml"
+ignore_missing_imports = true

@@ -1,0 +1,8 @@
+{
+  "web-root.json": ["APL001"],
+  "fts-unpinned.json": ["APL006"],
+  "cl1-secret.json": ["APL004"],
+  "web-clear.json": ["APL009"],
+  "clean.json": [],
+  "miss-custom-token.json": []
+}

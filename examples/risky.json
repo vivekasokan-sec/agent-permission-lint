@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@latest",
+        "/"
+      ],
+      "env": {
+        "API_TOKEN": "EXAMPLE-NOT-A-REAL-KEY-0000"
+      }
+    },
+    "fetch": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-fetch@0.6.2"],
+      "tools": ["*"]
+    },
+    "remote": {
+      "url": "http://viveka-web.viveka.lab/mcp"
+    }
+  }
+}

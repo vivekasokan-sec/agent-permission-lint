@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "remote": {
+      "url": "https://viveka-web.viveka.lab/mcp",
+      "headers": {"Authorization": "Bearer ${env:MCP_TOKEN}"}
+    },
+    "local": {"url": "http://127.0.0.1:3000/mcp"}
+  }
+}

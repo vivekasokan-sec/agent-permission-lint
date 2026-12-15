@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "box": {
+      "command": "docker",
+      "args": ["run", "--rm", "python:3.12.7", "server.py"]
+    }
+  }
+}

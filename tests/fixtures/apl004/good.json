@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "docs": {
+      "command": "node",
+      "args": ["./server.js"],
+      "env": {
+        "API_TOKEN": "${env:API_TOKEN}",
+        "OTHER_SECRET": "not-a-real-token"
+      },
+      "headers": {"Authorization": "Bearer ${env:API_TOKEN}"}
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@0.6.2", "/"],
+      "note": "apl-disable-next-line APL001: this text is a string, not a comment"
+    }
+  }
+}

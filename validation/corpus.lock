@@ -1,0 +1,13 @@
+# Public config files downloaded at verify time. Pinned to a commit.
+# This list is a corpus, not a claim that any project is vulnerable.
+https://raw.githubusercontent.com/HazyResearch/minions/a87d0ee9063485ae2c065679c0471fd559aa5f4c/mcp.json
+https://raw.githubusercontent.com/juyterman1000/entroly/b398ebde39978813ee2565e863a479051aee37f2/mcp.json
+https://raw.githubusercontent.com/hashintel/hash/b80824f2ad96a0b867fb2ee83a87d7fa466b1472/.cursor/mcp.json
+https://raw.githubusercontent.com/wasabeef/claude-code-cookbook/d4a413b713119573fce72b49d111a1dd2bbc0b91/.mcp.json
+https://raw.githubusercontent.com/chanzuckerberg/single-cell-data-portal/29ac2d7f90c7706cdf657f8c95276a3618d56cae/.mcp.json
+https://raw.githubusercontent.com/k3nsei/ng-in-viewport/6f5c92c071dbe55034ea08f6b0f7cdda7b2e56ab/mcp.json
+https://raw.githubusercontent.com/guoqingbao/xinfer/e92d65f6d528157ac0d49305c570cdbe694c3766/example/mcp.json
+https://raw.githubusercontent.com/johnpeterman72/CursorRIPER.sigma/bc886a181ac2b6f55295bfae7c05a8e369ba8a64/.cursor/mcp.json
+https://raw.githubusercontent.com/cassler/awesome-claude-code-setup/b20a96903bb7529ecbd52a237651126732afb6d0/config/mcp.json
+https://raw.githubusercontent.com/zkoss/zk/765f6189594cba457d1d96849f128a0e6fa8a171/.mcp.json
+https://raw.githubusercontent.com/koumoul-dev/vuetify-jsonschema-form/e507bc9e20c7619f9d4ee1a50a4cd8c1dfd5f013/.mcp.json

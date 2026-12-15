@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "docs": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "docs-mcp@1.4.0"],
+      "tools": ["search", "get_page"]
+    }
+  }
+}

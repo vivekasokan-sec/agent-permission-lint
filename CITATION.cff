@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: agent-permission-lint
+message: If you use this software, cite it as below.
+type: software
+authors:
+  - family-names: Asokan
+    given-names: Vivek
+repository-code: https://github.com/vivekasokan-sec/agent-permission-lint
+license: MIT
+version: 0.1.1
+date-released: 2026-12-15

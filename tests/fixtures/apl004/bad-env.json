@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "docs": {
+      "command": "node",
+      "args": ["./server.js"],
+      "env": {"API_TOKEN": "EXAMPLE-NOT-A-REAL-KEY-0000"}
+    }
+  }
+}

@@ -1,0 +1,10 @@
+extensions:
+  filesystem:
+    type: stdio
+    enabled: true
+    cmd: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-filesystem@0.6.2"
+      # apl-disable-next-line APL001: scratch CI container mounts a root filesystem
+      - "/"

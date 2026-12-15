@@ -1,0 +1,8 @@
+- id: agent-permission-lint
+  name: agent-permission-lint
+  description: Lint AI agent and MCP configs for risky permission grants
+  entry: agent-permission-lint
+  language: python
+  minimum_pre_commit_version: "3.2.0"
+  files: '(^|/)(mcp\.json|\.mcp\.json|claude_desktop_config\.json|mcp_config\.json|mcp-config\.json)$|(^|/)\.claude/settings[^/]*\.json$|(^|/)\.codex/config\.toml$|(^|/)goose/config\.ya?ml$|(^|/)\.continue/config\.ya?ml$|(^|/)\.continue/mcpServers/[^/]+\.(ya?ml|json)$'
+  args: ["--fail-on", "high"]

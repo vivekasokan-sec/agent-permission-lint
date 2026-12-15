@@ -1,0 +1,12 @@
+{
+  "files": 11,
+  "findings": 45,
+  "by_rule": {
+    "APL001": 1,
+    "APL003": 5,
+    "APL004": 1,
+    "APL006": 38
+  },
+  "false_positives": 1,
+  "false_positive_note": "One APL001 finding is the template path /Users/yourname. The other 44 findings match the rule text."
+}

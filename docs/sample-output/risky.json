@@ -1,0 +1,146 @@
+{
+  "tool": "agent-permission-lint",
+  "version": "0.1.1",
+  "failOn": "high",
+  "filesScanned": 1,
+  "summary": {
+    "note": 0,
+    "low": 0,
+    "medium": 2,
+    "high": 3,
+    "critical": 1
+  },
+  "suppressed": 0,
+  "findings": [
+    {
+      "ruleId": "APL006",
+      "severity": "high",
+      "message": "MCP server `filesystem`: package `@modelcontextprotocol/server-filesystem@latest` uses a floating version",
+      "file": "examples/risky.json",
+      "line": 7,
+      "column": 9,
+      "snippet": "\"@modelcontextprotocol/server-filesystem@latest\",",
+      "rationale": "npx, uvx, bunx, pnpm dlx, and yarn dlx install whatever the registry currently serves for an unpinned spec. @latest and other floating tags move after review, which is a supply-chain problem for a tool the agent will execute. A missing version is reported as medium. A floating tag is reported as high. The check does not ask the registry whether the version exists.",
+      "fix": "Pin an exact version: package@1.2.3 for npx, or package==1.2.3 for uvx. Commit a lockfile for anything you install yourself instead of fetching it at agent startup.",
+      "owasp": {
+        "llm2025": [
+          "LLM03:2025 Supply Chain"
+        ],
+        "agentic": [
+          "ASI04 Agentic Supply Chain Vulnerabilities"
+        ],
+        "mcp2025Draft": [
+          "MCP04:2025 (draft)"
+        ]
+      }
+    },
+    {
+      "ruleId": "APL001",
+      "severity": "critical",
+      "message": "MCP server `filesystem`: path is the filesystem root (`/`)",
+      "file": "examples/risky.json",
+      "line": 8,
+      "column": 9,
+      "snippet": "\"/\"",
+      "rationale": "Filesystem servers and directory grants are read/write roots for the agent process. A root, a drive root, a home directory, or a glob that covers them lets a prompt injection in any tool result read or modify the rest of the account. OWASP Excessive Agency calls this excessive permissions: the extension can reach more than the task needs. The check is lexical. It does not resolve symlinks or expand the home directory the way the host will.",
+      "fix": "Pass one project directory, or ${workspaceFolder} on clients that expand it. Do not pass /, a drive root, ~, or a home directory. Treat /tmp, /var, /etc, /usr, and /opt as broad unless the process is already confined.",
+      "owasp": {
+        "llm2025": [
+          "LLM06:2025 Excessive Agency"
+        ],
+        "agentic": [
+          "ASI02 Tool Misuse & Exploitation"
+        ],
+        "mcp2025Draft": [
+          "MCP02:2025 (draft)"
+        ]
+      }
+    },
+    {
+      "ruleId": "APL004",
+      "severity": "high",
+      "message": "plaintext value for a secret-like key in `mcpServers.filesystem.env.API_TOKEN`",
+      "file": "examples/risky.json",
+      "line": 11,
+      "column": 22,
+      "snippet": "\"API_TOKEN\": \"<redacted>\"",
+      "rationale": "A token written into env, headers, args, or auth is copied into git, backups, and crash dumps, and a model can often be talked into printing its environment. Detection looks for known token shapes and for secret-like key names whose values are not ${env:...} or ${input:...} references. It is not an entropy scanner and it will miss custom formats. Values that are obviously placeholders are skipped.",
+      "fix": "Replace the literal with a reference the client expands, such as ${env:API_TOKEN} or ${input:api-token}. Rotate any token that was committed. This linter redacts matched values in its own output.",
+      "owasp": {
+        "llm2025": [
+          "LLM02:2025 Sensitive Information Disclosure"
+        ],
+        "agentic": [],
+        "mcp2025Draft": [
+          "MCP01:2025 (draft)"
+        ]
+      }
+    },
+    {
+      "ruleId": "APL003",
+      "severity": "high",
+      "message": "MCP server `fetch` is an open-ended fetch or browser server",
+      "file": "examples/risky.json",
+      "line": 16,
+      "column": 22,
+      "snippet": "\"args\": [\"-y\", \"@modelcontextprotocol/server-fetch@0.6.2\"],",
+      "rationale": "Fetch and browser servers take a URL and return the body to the model. That is an indirect prompt-injection sink and an open-ended network tool. A bare WebFetch allow rule has the same shape. The package list is a maintained set of known servers, not a reputation service: an unknown package is not assumed safe, it is simply not named here.",
+      "fix": "Drop the server, or scope the client rule to a host (WebFetch(domain:viveka.lab)). If the workflow needs a general browser, suppress the finding and write down why.",
+      "owasp": {
+        "llm2025": [
+          "LLM06:2025 Excessive Agency",
+          "LLM01:2025 Prompt Injection"
+        ],
+        "agentic": [
+          "ASI01 Agent Goal Hijack",
+          "ASI02 Tool Misuse & Exploitation"
+        ],
+        "mcp2025Draft": [
+          "MCP06:2025 (draft)"
+        ]
+      }
+    },
+    {
+      "ruleId": "APL010",
+      "severity": "medium",
+      "message": "MCP server `fetch` exposes every tool the server advertises",
+      "file": "examples/risky.json",
+      "line": 17,
+      "column": 17,
+      "snippet": "\"tools\": [\"*\"]",
+      "rationale": "tools: [\"*\"] tells the host to expose every tool the server advertises, including tools added after you last read the config. On the Copilot portable format this does not by itself skip the approval prompt. It still widens the set the model can ask for, which is the excessive-functionality case of Excessive Agency.",
+      "fix": "List the tool names this workflow actually calls.",
+      "owasp": {
+        "llm2025": [
+          "LLM06:2025 Excessive Agency"
+        ],
+        "agentic": [
+          "ASI02 Tool Misuse & Exploitation"
+        ],
+        "mcp2025Draft": [
+          "MCP02:2025 (draft)"
+        ]
+      }
+    },
+    {
+      "ruleId": "APL009",
+      "severity": "medium",
+      "message": "MCP server `remote` uses a cleartext endpoint `http://viveka-web.viveka.lab/mcp`",
+      "file": "examples/risky.json",
+      "line": 20,
+      "column": 14,
+      "snippet": "\"url\": \"http://viveka-web.viveka.lab/mcp\"",
+      "rationale": "An http:// or ws:// URL whose host is not loopback sends tool traffic, including Authorization headers, in cleartext. localhost, 127.0.0.1, ::1, and *.localhost are allowed because they do not leave the machine. This says nothing about whether the remote is trustworthy once TLS is on.",
+      "fix": "Use https or wss for any host that is not loopback. A server on the same machine can stay on http://127.0.0.1.",
+      "owasp": {
+        "llm2025": [
+          "LLM02:2025 Sensitive Information Disclosure"
+        ],
+        "agentic": [],
+        "mcp2025Draft": [
+          "MCP07:2025 (draft)"
+        ]
+      }
+    }
+  ]
+}

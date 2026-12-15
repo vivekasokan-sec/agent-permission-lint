@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "signer": {
+      "command": "node",
+      "args": ["./server.js"],
+      "env": {"PRIVATE_KEY": "EXAMPLE-NOT-A-REAL-KEY-0000"}
+    }
+  }
+}

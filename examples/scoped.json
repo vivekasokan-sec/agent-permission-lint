@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@0.6.2",
+        "${workspaceFolder}"
+      ],
+      "env": {
+        "API_TOKEN": "${env:API_TOKEN}"
+      },
+      "tools": ["read_file", "search_files"]
+    },
+    "remote": {
+      "url": "https://viveka-web.viveka.lab/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:MCP_TOKEN}"
+      }
+    }
+  }
+}

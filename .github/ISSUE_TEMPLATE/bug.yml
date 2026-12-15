@@ -1,0 +1,19 @@
+name: Bug
+description: The linter crashed, rejected a valid file, or produced the wrong exit code.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Command, exit code, and the error text. Do not paste live tokens.
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: A reduced config
+      description: The smallest file that shows the bug, with secrets replaced by the word redacted.
+    validations:
+      required: true

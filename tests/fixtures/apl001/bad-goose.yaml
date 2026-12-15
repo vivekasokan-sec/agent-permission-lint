@@ -1,0 +1,6 @@
+extensions:
+  filesystem:
+    type: stdio
+    enabled: true
+    cmd: npx
+    args: ["-y", "@modelcontextprotocol/server-filesystem@0.6.2", "/"]

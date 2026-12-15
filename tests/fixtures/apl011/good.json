@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "disableBypassPermissionsMode": "disable",
+    "allow": ["Bash(npm run *)", "Read(./src/**)"],
+    "deny": ["Read(./.env)", "Read(~/.ssh/**)"]
+  },
+  "skipDangerousModePermissionPrompt": false
+}
