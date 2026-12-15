@@ -56,9 +56,7 @@ def main() -> int:
             raise SystemExit(f"corpus counts changed: {got}")
         if got["by_rule"] != expected_rules:
             raise SystemExit(f"corpus rule counts changed: {got['by_rule']}")
-    print(
-        f"corpus ok: {got['files']} files, {got['findings']} findings"
-    )
+    print(f"corpus ok: {got['files']} files, {got['findings']} findings")
     return 0
 
 
