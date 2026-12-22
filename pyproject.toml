@@ -24,7 +24,7 @@ classifiers = [
   "Topic :: Security",
   "Typing :: Typed",
 ]
-dependencies = ["PyYAML==6.0.4"]
+dependencies = ["PyYAML==6.0.5"]
 
 [project.optional-dependencies]
 # pytest 9.2.0 is >= 9.0.3 (PYSEC-2026-1845). The Docker lock pins the same versions with hashes.
