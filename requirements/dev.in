@@ -3,6 +3,6 @@ editables==0.6
 hatchling==1.33.0
 setuptools==84.2.1
 PyYAML==6.0.4
-mypy==2.4.1
+mypy==2.5.0
 pytest==9.2.0
 ruff==0.17.7
