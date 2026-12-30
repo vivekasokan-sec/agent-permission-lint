@@ -5,7 +5,7 @@
 The install script put the command in `~/.local/bin`, and that directory is not on `PATH`.
 
 1. Run `python3 -m agent_permission_lint --version` instead.
-2. Expected: `agent-permission-lint 0.1.1`.
+2. Expected: `agent-permission-lint 0.1.2`.
 
 ## Exit code 2
 

@@ -1,6 +1,6 @@
 {"version": 2, "width": 80, "height": 24, "timestamp": 1797330934, "env": {"SHELL": "/bin/bash", "TERM": "dumb"}}
 [0.003854, "o", "viveka@viveka-lab:~$ agent-permission-lint --version\r\n"]
-[0.064277, "o", "agent-permission-lint 0.1.1\r\n"]
+[0.064277, "o", "agent-permission-lint 0.1.2\r\n"]
 [0.071962, "o", "viveka@viveka-lab:~$ agent-permission-lint examples/scoped.json\r\n"]
 [0.132295, "o", "No findings. 1 file scanned. Exit threshold is high.\r\n"]
 [0.139748, "o", "viveka@viveka-lab:~$ agent-permission-lint examples/risky.json\r\n"]

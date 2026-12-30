@@ -7,5 +7,5 @@ authors:
     given-names: Vivek
 repository-code: https://github.com/vivekasokan-sec/agent-permission-lint
 license: MIT
-version: 0.1.1
-date-released: 2026-12-15
+version: 0.1.2
+date-released: 2026-12-30

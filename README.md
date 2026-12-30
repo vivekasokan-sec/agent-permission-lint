@@ -57,7 +57,7 @@ python3 -m pip install .
 Expected output ends with:
 
 ```text
-Successfully installed agent-permission-lint-0.1.1
+Successfully installed agent-permission-lint-0.1.2
 ```
 
 If that version is already installed, pip prints `Requirement already satisfied` and exits 0.
@@ -71,7 +71,7 @@ agent-permission-lint --version
 Expected output:
 
 ```text
-agent-permission-lint 0.1.1
+agent-permission-lint 0.1.2
 ```
 
 3. Lint the clean example:
